@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Anniversary Special</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E50914;
+            --gold: #f5c518;
+            --pink: #ff6b9d;
+            --green: #46d369;
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --surface2: #1c1c1c;
+            --border: rgba(255,255,255,0.08);
+            --text: #f0f0f0;
+            --muted: #909090;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html {
+            width: 100%; height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ===================== STAGE 1: ENTRANCE ===================== */
+        #start-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 60% 40%, #3d0020 0%, #1a0010 40%, #000 100%);
+            z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        /* Ambient glow orbs */
+        #start-screen::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(229,9,20,0.18) 0%, transparent 70%);
+            top: -100px; left: -100px;
+            animation: orbDrift 8s ease-in-out infinite alternate;
+        }
+        #start-screen::after {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255,107,157,0.12) 0%, transparent 70%);
+            bottom: -100px; right: -100px;
+            animation: orbDrift 10s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes orbDrift {
+            from { transform: translate(0,0) scale(1); }
+            to { transform: translate(60px, 40px) scale(1.2); }
+        }
+
+        .welcome-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 56px 48px;
+            border-radius: 28px;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+            text-align: center;
+            width: 90%; max-width: 460px;
+            z-index: 10;
+            animation: cardReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(30px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .welcome-eyebrow {
+            font-size: 0.75rem; color: var(--pink); text-transform: uppercase;
+            letter-spacing: 4px; font-weight: 600; display: block; margin-bottom: 16px;
+            animation: fadeInUp 0.8s 0.3s both;
+        }
+        .welcome-card h1 {
+            font-family: 'Playfair Display', serif;
+            color: #fff; font-size: 3rem; font-weight: 900; margin-bottom: 10px;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s 0.5s both;
+        }
+        .welcome-card p {
+            color: var(--muted); font-size: 1rem; margin-bottom: 40px; font-weight: 300;
+            animation: fadeInUp 0.8s 0.7s both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .play-btn {
+            background: linear-gradient(135deg, #E50914 0%, #ff416c 100%);
+            color: #fff; border: none; width: 100%; padding: 18px 0;
+            font-size: 1.1rem; font-weight: 700; cursor: pointer; border-radius: 14px;
+            letter-spacing: 2px; text-transform: uppercase;
+            box-shadow: 0 8px 32px rgba(229, 9, 20, 0.5), 0 0 0 1px rgba(255,255,255,0.1);
+            transition: transform 0.25s cubic-bezier(0.175,0.885,0.32,1.275), box-shadow 0.25s;
+            animation: fadeInUp 0.8s 0.9s both;
+            position: relative; overflow: hidden;
+        }
+        .play-btn::before {
+            content: '';
+            position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+        .play-btn:hover { transform: scale(1.04) translateY(-2px); box-shadow: 0 16px 48px rgba(229,9,20,0.6), 0 0 0 1px rgba(255,255,255,0.15); }
+        .play-btn:hover::before { left: 100%; }
+
+        /* Floating particles on start screen */
+        .heart-particle {
+            position: absolute; pointer-events: none; opacity: 0; bottom: -50px;
+            animation: floatUp 7s linear infinite;
+            filter: drop-shadow(0 0 6px rgba(255,107,157,0.5));
+        }
+        .confetti-particle {
+            position: absolute; pointer-events: none; top: -20px;
+            animation: rainDown 5s linear infinite;
+            border-radius: 2px;
+        }
+
+        /* ===================== STAGE 2: VIDEO ===================== */
+        #intro-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.6s ease-out;
+        }
+        #intro-video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ===================== STAGE 3: MAIN SITE ===================== */
+        #main-site {
+            width: 100%; opacity: 0; display: none;
+            transition: opacity 1.4s ease-out;
+            padding-left: 60px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; top: 0; left: 0; width: 60px; height: 100%;
+            background: linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+            display: flex; flex-direction: column; align-items: center;
+            padding-top: 28px; gap: 32px; z-index: 500;
+            border-right: 1px solid var(--border);
+        }
+        .sidebar-logo {
+            color: var(--red); font-size: 1.8rem; font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 16px;
+        }
+        .sidebar-icon { color: #606060; font-size: 1.2rem; cursor: pointer; transition: all 0.25s; }
+        .sidebar-icon:hover, .sidebar-icon.active { color: #fff; transform: scale(1.2); }
+
+        /* Hero */
+        .hero-banner {
+            position: relative; width: 100%; height: 82vh;
+            overflow: hidden; display: flex; align-items: center; padding: 0 5%;
+        }
+        .hero-video-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: 1;
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                linear-gradient(to right, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.4) 45%, transparent 100%),
+                linear-gradient(to bottom, transparent 40%, rgba(10,10,10,0.8) 75%, rgba(10,10,10,1) 100%),
+                radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.4) 100%);
+            z-index: 2;
+        }
+        .hero-content { max-width: 640px; z-index: 10; margin-top: 80px; position: relative; }
+        .hero-tag {
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 5px; color: var(--pink);
+            margin-bottom: 14px; text-transform: uppercase; opacity: 0.9;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem; font-weight: 900; margin-bottom: 18px;
+            letter-spacing: -1px; line-height: 1.0;
+            background: linear-gradient(135deg, #fff 0%, #f0c0c0 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-meta {
+            display: flex; gap: 14px; align-items: center; margin-bottom: 22px;
+            font-size: 0.9rem; color: var(--green); font-weight: 600;
+        }
+        .meta-rating {
+            border: 1px solid rgba(255,255,255,0.3); padding: 2px 8px;
+            font-size: 0.75rem; color: white; border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+        }
+        .hero-desc {
+            font-size: 1.1rem; line-height: 1.6; color: #ccc; margin-bottom: 30px;
+            font-weight: 300; max-width: 540px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+        }
+        .hero-btns { display: flex; gap: 12px; }
+        .btn-netflix {
+            padding: 13px 32px; font-size: 1rem; font-weight: 700; border-radius: 6px;
+            border: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+            transition: all 0.25s; letter-spacing: 0.5px;
+        }
+        .btn-play { background: #fff; color: #000; }
+        .btn-info { background: rgba(109,109,110,0.55); color: #fff; backdrop-filter: blur(8px); }
+        .btn-netflix:hover { opacity: 0.85; transform: scale(1.03); }
+
+        /* Posters Section */
+        .posters-section { padding: 0 4% 80px 4%; margin-top: -30px; position: relative; z-index: 100; }
+        .section-title {
+            font-size: 1.35rem; font-weight: 600; color: #d0d0d0; margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+        .section-title span { color: var(--red); }
+
+        .posters-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .poster-card {
+            position: relative; aspect-ratio: 16/9;
+            background: var(--surface2); border-radius: 8px;
+            overflow: hidden; cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s, border-color 0.35s;
+            border: 2px solid transparent;
+        }
+        .poster-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, opacity 0.3s; }
+        .poster-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.1) 65%);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 14px; transition: opacity 0.3s;
+        }
+        .poster-title { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 3px; font-family: 'Playfair Display', serif; }
+        .poster-subtitle { font-size: 0.8rem; color: var(--green); font-weight: 600; }
+        .poster-card:hover {
+            transform: scale(1.07) translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+        .poster-card:hover .poster-img { transform: scale(1.04); }
+        .poster-card.active {
+            border-color: var(--red);
+            box-shadow: 0 0 0 2px var(--red), 0 0 30px rgba(229,9,20,0.3);
+        }
+
+        /* ===================== DRAWER ===================== */
+        /* Drawer sits OUTSIDE the grid, below posters-container */
+        #detail-drawer {
+            width: 100%;
+            background: linear-gradient(135deg, #0d0d0d 0%, #161616 50%, #0a0a0a 100%);
+            border-radius: 16px;
+            margin-top: 16px;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.7s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease, margin-top 0.3s ease;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 30px 60px rgba(0,0,0,0.6);
+            position: relative;
+            border: 1px solid transparent;
+        }
+        #detail-drawer.open {
+            max-height: 600px;
+            opacity: 1;
+            border-color: rgba(255,255,255,0.06);
+        }
+
+        #drawer-particles {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; overflow: hidden; z-index: 0;
+        }
+
+        /* Upgraded particles */
+        .dp { position: absolute; pointer-events: none; }
+
+        /* BALLOONS: rise from bottom → travel to top → back down → repeat */
+        .dp-balloon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 8px rgba(255,107,157,0.4));
+            animation: balloonTravel var(--travel-dur, 5s) ease-in-out var(--travel-delay, 0s) infinite;
+        }
+        @keyframes balloonTravel {
+            0%   { transform: translateY(110%) rotate(-8deg) scale(0.85); opacity: 0; }
+            8%   { opacity: 1; }
+            45%  { transform: translateY(-110%) rotate(6deg)  scale(1.05); opacity: 0.95; }
+            50%  { transform: translateY(-110%) rotate(6deg)  scale(1.05); opacity: 0.95; }
+            92%  { opacity: 1; }
+            100% { transform: translateY(110%)  rotate(-8deg) scale(0.85); opacity: 0; }
+        }
+
+        /* CONFETTI: fall from top → travel to bottom → back up → repeat */
+        .dp-confetti {
+            border-radius: 3px;
+            animation: confettiTravel var(--travel-dur, 4s) ease-in-out var(--travel-delay, 0s) infinite;
+        }
+        @keyframes confettiTravel {
+            0%   { transform: translateY(-15px) rotate(0deg) scaleX(1);    opacity: 0; }
+            6%   { opacity: 1; }
+            45%  { transform: translateY(110%) rotate(540deg) scaleX(0.6); opacity: 0.9; }
+            50%  { transform: translateY(110%) rotate(540deg) scaleX(0.6); opacity: 0.9; }
+            94%  { opacity: 1; }
+            100% { transform: translateY(-15px) rotate(1080deg) scaleX(1); opacity: 0; }
+        }
+
+        /* HEARTS/SPARKLES: float down → up → down → repeat */
+        .dp-sparkle {
+            animation: sparkleTravel var(--travel-dur, 4.5s) ease-in-out var(--travel-delay, 0s) infinite;
+        }
+        @keyframes sparkleTravel {
+            0%   { transform: translateY(-20px) scale(0.7); opacity: 0; }
+            8%   { opacity: 1; }
+            45%  { transform: translateY(100%)  scale(1.1); opacity: 0.9; }
+            50%  { transform: translateY(100%)  scale(1.1); opacity: 0.9; }
+            92%  { opacity: 1; }
+            100% { transform: translateY(-20px) scale(0.7); opacity: 0; }
+        }
+        @keyframes sparklePop {
+            0%   { transform: scale(0) rotate(0deg); opacity: 0; }
+            20%  { transform: scale(1.4) rotate(45deg); opacity: 1; }
+            50%  { transform: scale(1) rotate(90deg) translateY(-20px); opacity: 0.9; }
+            100% { transform: scale(0.5) rotate(180deg) translateY(-80px); opacity: 0; }
+        }
+
+        /* Drawer content */
+        .drawer-inner {
+            position: relative; z-index: 1;
+            padding: 48px 40px 44px;
+            text-align: center;
+        }
+
+        .drawer-milestone-label {
+            display: inline-block;
+            font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+            color: var(--pink); font-weight: 700;
+            margin-bottom: 14px;
+            background: rgba(255,107,157,0.08);
+            padding: 5px 14px; border-radius: 20px;
+            border: 1px solid rgba(255,107,157,0.2);
+        }
+
+        .drawer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem; font-weight: 900; color: #fff;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #ffd6e0 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .drawer-match {
+            color: var(--green); font-size: 0.95rem; font-weight: 700;
+            margin-bottom: 28px; letter-spacing: 1px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .drawer-match::before, .drawer-match::after {
+            content: '—'; color: rgba(70,211,105,0.3);
+        }
+
+        .drawer-divider {
+            width: 60px; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+            margin: 0 auto 28px;
+            border-radius: 2px;
+        }
+
+        .drawer-text {
+            font-size: 1.0rem; line-height: 2.0; color: #c8c8c8;
+            max-width: 780px; margin: 0 auto;
+            font-weight: 300;
+            background: rgba(255,255,255,0.02);
+            padding: 28px 32px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: left;
+            position: relative;
+        }
+        .drawer-text::before {
+            content: '"';
+            position: absolute; top: 10px; left: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem; color: rgba(229,9,20,0.15); line-height: 1;
+        }
+
+        /* ===================== GLOBAL KEYFRAMES ===================== */
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.5); opacity: 0; }
+            8% { opacity: 0.8; } 88% { opacity: 0.8; }
+            100% { transform: translateY(-115vh) translateX(60px) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+        @keyframes rainDown {
+            0% { transform: translateY(0) rotate(0deg) scaleX(1); opacity: 1; }
+            50% { transform: translateY(55vh) rotate(360deg) scaleX(0.5); opacity: 0.7; }
+            100% { transform: translateY(115vh) rotate(720deg) scaleX(1); opacity: 0; }
+        }
+
+        .hidden { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
+        .visible { opacity: 1 !important; visibility: visible !important; }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 900px) {
+            .posters-container { grid-template-columns: repeat(3, 1fr); }
+            #main-site { padding-left: 0; }
+            .sidebar { display: none; }
+        }
+        @media (max-width: 600px) {
+            .posters-container { grid-template-columns: repeat(2, 1fr); }
+            .hero-title { font-size: 2.8rem; }
+            .drawer-inner { padding: 32px 20px 28px; }
+            .drawer-title { font-size: 1.8rem; }
+            .drawer-text { padding: 20px 18px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1 -->
+    <div id="start-screen">
+        <div class="welcome-card">
+            <span class="welcome-eyebrow">Our Anniversary Edition</span>
+            <h1>Welcome,<br>Maliha!</h1>
+            <p>A year of us, captured forever.</p>
+            <button class="play-btn" onclick="startExperience()">💖 &nbsp; P L A Y &nbsp; 💖</button>
+        </div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div id="intro-container">
+        <video id="intro-video" playsinline>
+            <source src="assets/intro.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- STAGE 3 -->
+    <div id="main-site">
+
+        <nav class="sidebar">
+            <div class="sidebar-logo">M</div>
+            <div class="sidebar-icon active">🏠</div>
+            <div class="sidebar-icon">🔍</div>
+            <div class="sidebar-icon">🎬</div>
+            <div class="sidebar-icon">❤️</div>
+        </nav>
+
+        <header class="hero-banner">
+            <video class="hero-video-bg" id="banner-video" autoplay muted playsinline preload="auto">
+                <source src="assets/banner.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-tag">✦ A Netflix Original Presentation ✦</div>
+                <h1 class="hero-title">MALIHA<br>& PRITAM</h1>
+                <div class="hero-meta">
+                    <span>2026</span>
+                    <span class="meta-rating">1st Year</span>
+                    <span>5 Special Eras</span>
+                    <span>100% Match</span>
+                </div>
+                <p class="hero-desc">
+                    Celebrating 365 beautiful days filled with endless laughter, late-night video chats, shared stories, and the absolute best memories. Happy 1st Anniversary to the love of my life!
+                </p>
+                <div class="hero-btns">
+                    <button class="btn-netflix btn-play" onclick="scrollToPosters()">▶ Our Journey</button>
+                    <button class="btn-netflix btn-info" onclick="scrollToPosters()">ⓘ More Info</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="posters-section" id="posters-anchor">
+            <h2 class="section-title">Continue Watching <span>Our Journey</span></h2>
+
+            <div class="posters-container">
+
+                <div class="poster-card" data-index="0" onclick="toggleDrawer(0, '2 Months', '100% Love Match', 'The very first day I saw you in that green dress, I honestly didn\'t even know what to say — I was completely speechless. But right then, I just had this instant feeling inside that you were going to be my forever, and that\'s exactly why I couldn\'t wait or keep it in, I just had to tell you right away that I love you. And man, your kisses on that first day were seriously so 😋. Even after you went back home that day, you never left my mind, and honestly, you\'ve been on my mind every single day since and including today you\'ve officially been on my mind for over 365 days and I never want you to leave my mind. JIBONEUU NAAAAAA 😤😤😤')">
+                    <img src="images/poster2.jpg" alt="2 Months" class="poster-img" onerror="this.style.opacity='0.2'">
+                    <div class="poster-overlay">
+                        <div class="poster-title">2 Months</div>
+                        <div class="poster-subtitle">The Beginning 💖</div>
+                    </div>
+                </div>
+
+                <div class="poster-card" data-index="1" onclick="toggleDrawer(1, '4 Months', '100% Dynamic Match', 'We\'ve honestly been through a whole lot of stuff together, but we never gave up on each other because you\'re my baby and my absolute everything. There were so many times when we\'d get completely mad at each other, but we always made sure to meet up the very next day and solve everything face to face. I still love thinking about all the times we bunked coaching just so we could meet up. And I\'ll never forget those panic bike rides on the way back home, ammur theke lukai lukai and being so terrified of getting caught but at the same time, feeling this huge wave of relief and happiness just because I got to spend time with my baby.')">
+                    <img src="images/poster4.jpg" alt="4 Months" class="poster-img" onerror="this.style.opacity='0.2'">
+                    <div class="poster-overlay">
+                        <div class="poster-title">4 Months</div>
+                        <div class="poster-subtitle">Growing Closer ✨</div>
+                    </div>
+                </div>
+
+                <div class="poster-card" data-index="2" onclick="toggleDrawer(2, '6 Months', '99.9% Soul Match', 'By the time we hit our half-anniversary, I had to leave for long distance, and that was hands down the hardest decision I\'ve ever had to deal with since my parents were shifting countries. But right before I left, we met up SO much, and I can never, ever forget those days. Just having my baby by my side always felt like the absolute best feeling in the world. That was the moment I truly understood your worth and realized how much I missed you. Nothing felt the same without you around, and I was always just sitting there thinking about how much better everything would be if my Maliha was right there next to me and I genuinely wish 6 month er shomoi ami desh e thaktam just as much as I wish ami akhon desh e thaktam dekha kortam amar babyytar sathee. FUL DIA BHORAI DITAMMMMMMMMMMM 💐💐💐💐💐')">
+                    <img src="images/poster6.jpg" alt="6 Months" class="poster-img" onerror="this.style.opacity='0.2'">
+                    <div class="poster-overlay">
+                        <div class="poster-title">6 Months</div>
+                        <div class="poster-subtitle">Half Anniversary 💝</div>
+                    </div>
+                </div>
+
+                <div class="poster-card" data-index="3" onclick="toggleDrawer(3, '8 Months', '100% Pure Chemistry', 'After surviving two painful months of LDR, I finally came back for 17 days, and we met up a ton. It finally felt so amazingly good to get to see my baby smile in person again. I literally felt alive again, and my days instantly became so much brighter. I could finally breathe in and get that smell of yours that I missed every single day. All the stress of running away from my home, dodging Ammu, and taking huge risks was 100% worth it just to meet my baby. Seeing you face to face and realizing things hadn\'t changed a bit made me truly believe from that point on that we are completely inseparable.')">
+                    <img src="images/poster8.jpg" alt="8 Months" class="poster-img" onerror="this.style.opacity='0.2'">
+                    <div class="poster-overlay">
+                        <div class="poster-title">8 Months</div>
+                        <div class="poster-subtitle">Inseparable Bond 💞</div>
+                    </div>
+                </div>
+
+                <div class="poster-card" data-index="4" onclick="toggleDrawer(4, 'A FULL YEAR!', 'Ultimate Anniversary Special', 'Leaving you all over again was the hardest thing ever, but since we already proved we could handle LDR once, I kept my trust in us. I knew we could keep going until I finally come back for good and we can hang out the way we always did, even through the hardest moments. And now, look at us — we\'ve made it through over 5 months of long distance in 2026, and tonight is officially our 1st year together! We actually did it, and I love you more than anything. Happy 1 YEARR Anniversary babuushonaaaaa! TUMIII JAAANNUUUUU AMARRRRRRR AND AMIII ALWAYSSS BHALOOOBASHBOOOOOO TOMAKEEEE AR TUMI KHALI KISSIE DIA JABA 😉😉😉😉')">
+                    <img src="images/poster1year.jpg" alt="1 Year" class="poster-img" onerror="this.style.opacity='0.2'">
+                    <div class="poster-overlay">
+                        <div class="poster-title">A YEAR</div>
+                        <div class="poster-subtitle">Our Milestone 🏆</div>
+                    </div>
+                </div>
+
+            </div><!-- end posters-container -->
+
+            <!-- DRAWER IS OUTSIDE THE GRID -->
+            <div id="detail-drawer">
+                <div id="drawer-particles"></div>
+                <div class="drawer-inner">
+                    <div class="drawer-milestone-label" id="drawer-label">✦ Milestone ✦</div>
+                    <h3 class="drawer-title" id="drawer-title">Title</h3>
+                    <div class="drawer-match" id="drawer-match">Match Level</div>
+                    <div class="drawer-divider"></div>
+                    <p class="drawer-text" id="drawer-text">Story goes here...</p>
+                </div>
+            </div>
+
+        </section>
+
+    </div><!-- end main-site -->
+
+    <script>
+        const startScreen  = document.getElementById('start-screen');
+        const introContainer = document.getElementById('intro-container');
+        const video        = document.getElementById('intro-video');
+        const mainSite     = document.getElementById('main-site');
+        const bannerVideo  = document.getElementById('banner-video');
+        const drawer       = document.getElementById('detail-drawer');
+        const particlesZone = document.getElementById('drawer-particles');
+        const cards        = document.querySelectorAll('.poster-card');
+
+        /* ---- START SCREEN PARTICLES ---- */
+        function createParticles() {
+            const hearts = ['💖','❤️','💝','💕','🌸'];
+            const colors = ['#E50914','#ff6b9d','#ffd700','#46d369','#00c9ff','#a855f7','#fff'];
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('div');
+                el.className = 'heart-particle';
+                el.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                el.style.left = (Math.random() * 100) + 'vw';
+                el.style.animationDelay = (Math.random() * 6) + 's';
+                el.style.fontSize = (14 + Math.random() * 16) + 'px';
+                startScreen.appendChild(el);
+            }
+            for (let i = 0; i < 55; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-particle';
+                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                el.style.left = (Math.random() * 100) + 'vw';
+                el.style.animationDelay = (Math.random() * 5) + 's';
+                el.style.animationDuration = (3 + Math.random() * 3) + 's';
+                const size = (5 + Math.random() * 7) + 'px';
+                el.style.width = size; el.style.height = size;
+                startScreen.appendChild(el);
+            }
+        }
+        window.onload = createParticles;
+
+        /* ---- LIFECYCLE ---- */
+        function startExperience() {
+            startScreen.classList.add('hidden');
+            introContainer.classList.add('visible');
+            video.play();
+        }
+
+        video.onended = function() {
+            introContainer.classList.remove('visible');
+            introContainer.classList.add('hidden');
+            mainSite.style.display = 'block';
+            setTimeout(() => {
+                mainSite.style.opacity = '1';
+                bannerVideo.play();
+                bannerVideo.addEventListener('timeupdate', function() {
+                    if (this.currentTime >= (this.duration - 0.3)) {
+                        this.currentTime = 0; this.play();
+                    }
+                }, false);
+            }, 50);
+        };
+
+        function scrollToPosters() {
+            document.getElementById('posters-anchor').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* ---- DRAWER ---- */
+        let activeIndex = null;
+
+        function fireDrawerParticles() {
+            particlesZone.innerHTML = '';
+            const balloons = ['🎈','💗','🎊','💖','🎀','🎉','🌹','✨'];
+            const confettiColors = ['#E50914','#ffd700','#46d369','#00c9ff','#ff6b9d','#fff','#f97316','#a855f7','#34d399'];
+            const sparkles = ['💖','💝','💗','✨','⭐','🌟','💫'];
+
+            /* Balloons: travel bottom → top → bottom → repeat */
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('div');
+                el.className = 'dp dp-balloon';
+                el.textContent = balloons[Math.floor(Math.random() * balloons.length)];
+                el.style.left = (Math.random() * 90) + '%';
+                el.style.top = '0';
+                el.style.setProperty('--travel-dur', (4 + Math.random() * 3) + 's');
+                el.style.setProperty('--travel-delay', (Math.random() * -5) + 's');
+                particlesZone.appendChild(el);
+            }
+
+            /* Confetti: travel top → bottom → top → repeat */
+            for (let i = 0; i < 50; i++) {
+                const el = document.createElement('div');
+                el.className = 'dp dp-confetti';
+                el.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                el.style.left = (Math.random() * 98) + '%';
+                el.style.top = '0';
+                el.style.setProperty('--travel-dur', (3 + Math.random() * 3) + 's');
+                el.style.setProperty('--travel-delay', (Math.random() * -4) + 's');
+                const size = (5 + Math.random() * 9) + 'px';
+                el.style.width = size;
+                el.style.height = (Math.random() > 0.5 ? size : (parseInt(size) * 2.5) + 'px');
+                particlesZone.appendChild(el);
+            }
+
+            /* Hearts & sparkles: travel top → bottom → top → repeat */
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('div');
+                el.className = 'dp dp-sparkle';
+                el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                el.style.left = (5 + Math.random() * 88) + '%';
+                el.style.top = '0';
+                el.style.fontSize = (1.0 + Math.random() * 1.2) + 'rem';
+                el.style.setProperty('--travel-dur', (3.5 + Math.random() * 3) + 's');
+                el.style.setProperty('--travel-delay', (Math.random() * -5) + 's');
+                particlesZone.appendChild(el);
+            }
+        }
+
+        function toggleDrawer(index, title, match, text) {
+            /* Close if same card clicked */
+            if (activeIndex === index) {
+                drawer.classList.remove('open');
+                cards[index].classList.remove('active');
+                particlesZone.innerHTML = '';
+                activeIndex = null;
+                return;
+            }
+
+            /* Remove active from all */
+            cards.forEach(c => c.classList.remove('active'));
+
+            /* Populate content */
+            document.getElementById('drawer-label').textContent = '✦ ' + title + ' ✦';
+            document.getElementById('drawer-title').textContent = title;
+            document.getElementById('drawer-match').textContent = match;
+            document.getElementById('drawer-text').textContent = text;
+
+            /* Activate card */
+            cards[index].classList.add('active');
+            drawer.classList.add('open');
+            activeIndex = index;
+
+            /* Scroll drawer into view */
+            setTimeout(() => {
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+
+            /* Fire particles */
+            setTimeout(fireDrawerParticles, 250);
+        }
+    </script>
+</body>
+</html>
